@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Web App Builder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* For a more authentic terminal look */
+        #code-display {
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .blinking-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.2rem;
+            background-color: white;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white antialiased">
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 md:h-screen">
+
+        <!-- Left Panel: Prompt -->
+        <div class="md:col-span-3 bg-gray-800 rounded-lg shadow-lg p-6 flex flex-col">
+            <h1 class="text-3xl font-bold mb-2">I’m ready to work</h1>
+            <p class="text-lg text-gray-400 mb-6"><b>Ask me anything.</b></p>
+            
+            <label for="prompt-input" class="text-sm font-bold mb-2">Your Prompt</label>
+            <textarea id="prompt-input" class="w-full flex-grow bg-gray-700 text-white rounded-lg p-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Describe the web page you want to build..."></textarea>
+            
+            <button id="update-preview-btn" class="mt-4 w-full px-4 py-2 font-bold text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                Build
+            </button>
+        </div>
+
+        <!-- Center Panel: Code Robot -->
+        <div class="md:col-span-5 bg-gray-800 rounded-lg shadow-lg p-6 flex flex-col">
+            <h2 class="text-2xl font-bold mb-4">Code</h2>
+            <div class="bg-gray-900 rounded-md p-4 overflow-auto flex-grow">
+                <pre><code id="code-display" class="language-html"></code></pre>
+            </div>
+        </div>
+
+        <!-- Right Panel: Preview -->
+        <div class="md:col-span-4 bg-gray-800 rounded-lg shadow-lg p-6 flex flex-col">
+            <h2 class="text-2xl font-bold mb-4">Preview</h2>
+            <div class="bg-white rounded-md w-full flex-grow">
+              <iframe id="preview-frame" class="w-full h-full border-0"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
